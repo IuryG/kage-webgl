@@ -1,0 +1,20 @@
+/* Onest (texto e títulos), Wordmark (a palavra KAGE da cena 3D) e um recorte
+   da Noto Sans JP com os 34 caracteres japoneses que a página usa. A Onest traz
+   o Latin-1 inteiro, então os acentos do português saem na própria fonte. */
+@font-face{ font-family:'Onest'; font-style:normal; font-weight:300; font-display:block;
+  src:url('../assets/fonts/onest-300.woff2') format('woff2'); }
+@font-face{ font-family:'Onest'; font-style:normal; font-weight:400; font-display:block;
+  src:url('../assets/fonts/onest-400.woff2') format('woff2'); }
+@font-face{ font-family:'Onest'; font-style:normal; font-weight:500; font-display:block;
+  src:url('../assets/fonts/onest-500.woff2') format('woff2'); }
+@font-face{ font-family:'Onest'; font-style:normal; font-weight:700; font-display:block;
+  src:url('../assets/fonts/onest-700.woff2') format('woff2'); }
+@font-face{ font-family:'Wordmark'; font-style:normal; font-weight:500; font-display:block;
+  src:url('../assets/fonts/wordmark-500.woff2') format('woff2'); }
+@font-face{ font-family:'Wordmark'; font-style:normal; font-weight:600; font-display:block;
+  src:url('../assets/fonts/wordmark-600.woff2') format('woff2'); }
+/* O recorte original tinha só 12 dos 34 caracteres; o resto caía na fonte do
+   sistema no meio da palavra. Para regenerar depois de mudar o texto japonês:
+   fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400&text=<caracteres> */
+@font-face{ font-family:'NotoJP'; font-style:normal; font-weight:400; font-display:swap;
+  src:url('../assets/fonts/noto-sans-jp-400.woff2') format('woff2'); }

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kage — Onde o silêncio revela o invisível</title>
+<meta name="description" content="Uma caminhada noturna em cinco capítulos por um templo na montanha, em Kyoto. Cedro queimado, luz de lanterna e uma lua escarlate, renderizados ao vivo em WebGL.">
+<meta name="theme-color" content="#05070a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Kage — Onde o silêncio revela o invisível">
+<meta property="og:description" content="Uma caminhada noturna em cinco capítulos por um templo na montanha, em Kyoto, renderizada ao vivo em WebGL.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305070a'/%3E%3Ccircle cx='16' cy='17' r='8' fill='%23e0231c'/%3E%3Crect x='4' y='8' width='24' height='2.6' fill='%23dfe7e0'/%3E%3Crect x='7' y='13' width='18' height='2' fill='%23dfe7e0'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/onest-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/onest-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/onest-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/wordmark-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/kage.css">
+</head>
+<body data-layout-hero="b" data-layout-story="b" data-layout-gallery="b"
+      data-layout-curriculum="b" data-layout-closing="b" data-layout-footer="b">
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="vignette"></div>
+<div id="grain"></div>
+<div class="cur-dot" id="cursor"></div>
+
+<!-- ============================================================ preloader -->
+<div id="pre">
+  <div class="pre-in">
+    <div class="pre-mark">
+      <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <circle cx="22" cy="24" r="9.5" stroke="#e0231c" stroke-width="1.2"/>
+        <path d="M6 12h32M9.5 17h25M22 8v28" stroke="#dfe7e0" stroke-width="1.2"/>
+      </svg>
+    </div>
+    <div class="pre-jp jp" lang="ja">影の道</div>
+    <div class="pre-bar"><i id="pre-fill"></i></div>
+    <div class="pre-meta">
+      <span>Erguendo o templo</span><b><span id="pre-pct">0</span>%</b>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ nav -->
+<header class="nav" id="nav">
+  <a class="brand" href="#top" data-cursor>
+    <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
+      <circle cx="22" cy="25" r="8.6" fill="#e0231c" fill-opacity=".9"/>
+      <path d="M5 13h34M9 18.4h26M22 8.5v27" stroke="#dfe7e0" stroke-width="1.5"/>
+      <path d="M14 35.5h16" stroke="#dfe7e0" stroke-width="1.2" stroke-opacity=".6"/>
+    </svg>
+    <span class="brand-tx"><b>KAGE</b><i>REINOS OCULTOS DE KYOTO</i></span>
+  </a>
+  <nav class="nav-links" id="navlinks">
+    <a class="nav-link" href="#gate" data-cursor><span>Templos</span><span class="alt" lang="ja" aria-hidden="true">伽藍</span></a>
+    <a class="nav-link" href="#pathways" data-cursor><span>Jardins</span><span class="alt" lang="ja" aria-hidden="true">庭園</span></a>
+    <a class="nav-link" href="#lessons" data-cursor><span>Rituais</span><span class="alt" lang="ja" aria-hidden="true">神事</span></a>
+    <a class="nav-link" href="#eternity" data-cursor><span>Arrebol</span><span class="alt" lang="ja" aria-hidden="true">残光</span></a>
+  </nav>
+  <button class="nav-burger" aria-label="Menu" data-cursor><i></i><i></i></button>
+</header>
+
+<div class="page" id="top">
+
+<!-- ============================================================ aviso -->
+<aside class="aviso" aria-label="Aviso de portfólio">
+  <p><b>Peça de portfólio</b><span>O Kage não existe — o templo, a caminhada e os capítulos são fictícios. Esta página é uma demonstração de trabalho.</span></p>
+</aside>
+
+<!-- ============================================================ hero -->
+<section class="hero" id="hero" data-cam="0">
+  <div class="hero-top">
+    <div class="eyebrow" data-rv="fade"><span class="dot"></span> Capítulo 00 — O portão oculto</div>
+    <h1 class="display h-hero">
+      <span class="mask-line"><span>Onde o silêncio</span></span>
+      <span class="mask-line"><span>revela o</span></span>
+      <span class="mask-line"><span>invisível.</span></span>
+    </h1>
+    <p class="hero-sub body" data-rv="up">Entre em Kyoto pelos seus limiares silenciosos, onde o rito, o ofício e a memória desenham o caminho.</p>
+  </div>
+
+  <div class="hero-spacer"></div>
+
+  <div class="hero-foot">
+    <div class="hero-cue" data-rv="fade"><span>Role para entrar</span><span class="track"><i></i></span></div>
+    <div class="chapters" id="chips">
+      <div class="chip" data-chip="0" data-rv="up" data-cursor><span class="num">01</span>
+        <span class="tx"><b>Limiares</b><p>Descubra os portões ocultos que se abrem para caminhos mais fundos.</p></span></div>
+      <div class="chip" data-chip="1" data-rv="up" data-cursor><span class="num">02</span>
+        <span class="tx"><b>Jardins quietos</b><p>Veja os pátios onde o silêncio se desdobra devagar.</p></span></div>
+      <div class="chip" data-chip="2" data-rv="up" data-cursor><span class="num">03</span>
+        <span class="tx"><b>Ofício sagrado</b><p>Conheça as mãos e a herança que dão forma à devoção.</p></span></div>
+      <div class="chip" data-chip="3" data-rv="up" data-cursor><span class="num">04</span>
+        <span class="tx"><b>Ritos noturnos</b><p>Explore os ritos que despertam quando o dia termina.</p></span></div>
+    </div>
+  </div>
+
+  <a class="peek" href="#pathways" data-view="3" data-rv="fade" data-cursor aria-label="Prévia: Sanmon, antes do sino">
+    <!-- data-frame, or the live view is blitted over the whole anchor and
+         runs on down behind the caption instead of stopping at the frame -->
+    <span class="peek-fr" data-frame></span>
+    <span class="peek-play"><svg viewBox="0 0 22 22" fill="none"><path d="M8 5.6 16.4 11 8 16.4z" fill="#dfe7e0"/></svg></span>
+    <span class="peek-cap"><b class="jp" lang="ja">山門</b><i>Sanmon — antes do sino</i></span>
+  </a>
+
+  <div class="word-fb" aria-hidden="true">KAGE</div>
+
+  <div class="hero-side" data-rv="up">
+    <span class="v jp" lang="ja">影の道</span>
+  </div>
+</section>
+
+<!-- ============================================================ chapter I -->
+<section class="sec" id="gate" data-cam="1">
+  <!-- foreground: the wall arrives first, the pine at the edge, the grass last -->
+  <div class="fg" data-fg="gate" aria-hidden="true">
+    <span class="fg-el fg-wall" data-fg-in="left">
+      <img src="assets/img/primeiro-plano/temple-wall.webp" alt="" width="1536" height="884" loading="lazy" decoding="async">
+    </span>
+    <span class="fg-el fg-pine" data-fg-in="right">
+      <img src="assets/img/primeiro-plano/pine-tree.webp" alt="" width="1024" height="1438" loading="lazy" decoding="async">
+    </span>
+    <span class="fg-el fg-grass" data-fg-in="up">
+      <img src="assets/img/primeiro-plano/tall-grass.webp" alt="" width="1717" height="916" loading="lazy" decoding="async">
+    </span>
+  </div>
+  <div class="sec-head" data-rv="fade">
+    <span class="k"><b>01</b> — O Sanmon</span><span class="rule"></span><span class="k jp" lang="ja">山門</span>
+  </div>
+  <div class="gate-grid">
+    <h2 class="display h-sec" data-rv="up">Cedro carbonizado, pedra gasta, um portão deixado aberto.</h2>
+    <div class="gate-copy">
+      <p class="lead" data-rv="up">Kage começa onde a cidade termina: um portão de montanha em cedro queimado até ficar negro, de pé no seu próprio clima. A fuligem não é enfeite. É assim que uma tábua aprende a sobreviver a cem estações de chuva, e é a primeira coisa que este lugar pede que você entenda.</p>
+      <p class="body" data-rv="up">Suba os degraus gastos e o salão de culto surge da névoa, com as telas de papel acesas por dentro, como uma lanterna do tamanho de uma casa. Acima dos beirais, uma lua escarlate guarda o seu lugar, paciente, meio escondida. Nada aqui tem pressa. Nem você, pelos próximos noventa minutos.</p>
+      <a class="arrowlink" href="#pathways" data-rv="fade" data-cursor>
+        <span>Atravesse o limiar</span>
+        <span class="ar"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg></span>
+      </a>
+    </div>
+  </div>
+  <div class="gate-stats" data-rv="up">
+    <div><b>05</b><span>Capítulos</span></div>
+    <div><b>92</b><span>Minutos</span></div>
+    <div><b>1611</b><span>Salão erguido</span></div>
+    <div><b>∞</b><span>Quietude</span></div>
+  </div>
+</section>
+
+<!-- ============================================================ chapter II -->
+<section class="sec" id="pathways" data-cam="2">
+  <!-- foreground: the garden frames the mosaic from the sides and the two lower corners -->
+  <div class="fg" data-fg="pathways" aria-hidden="true">
+    <span class="fg-el fg-sakura fg-el--sway" data-fg-in="left">
+      <img src="assets/img/primeiro-plano/sakura-branch.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+    </span>
+    <span class="fg-el fg-leaves fg-el--sway" data-fg-in="right">
+      <img src="assets/img/primeiro-plano/maple-leaves.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+    </span>
+    <span class="fg-el fg-lantern" data-fg-in="up">
+      <img src="assets/img/primeiro-plano/stone-lantern.webp" alt="" width="1024" height="1499" loading="lazy" decoding="async">
+    </span>
+    <span class="fg-el fg-bush" data-fg-in="up">
+      <img src="assets/img/primeiro-plano/garden-bush.webp" alt="" width="1717" height="876" loading="lazy" decoding="async">
+    </span>
+  </div>
+  <div class="sec-head" data-rv="fade">
+    <span class="k"><b>02</b> — Jardins quietos</span><span class="rule"></span><span class="k jp" lang="ja">庭園</span>
+  </div>
+  <div class="cards" id="cards">
+    <article class="card" data-rv="up" data-view="0" data-cursor>
+      <div class="card-fr" data-frame>
+                <span class="card-ar"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg></span>
+        <i class="glow" style="--gx:80.2%; --gy:23.9%; --gr:22%; --gt:6.1s; --gt2:9.7s; --gc1:rgba(255,142,108,.50); --gc2:rgba(212,56,38,.24)"></i>
+        <div class="card-lab"><b>Caminho</b><span class="jp" lang="ja">参道</span></div>
+      </div>
+      <div class="card-meta"><span>A longa subida</span><span>01 / 03</span></div>
+    </article>
+    <article class="card" data-rv="up" data-view="1" data-cursor>
+      <div class="card-fr" data-frame>
+                <span class="card-ar"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg></span>
+        <i class="glow glow--flame" style="--gx:70.5%; --gy:47.2%; --gr:14%; --gt:3.7s; --gt2:5.3s; --gc1:rgba(255,198,124,.62); --gc2:rgba(226,118,40,.30)"></i>
+        <div class="card-lab"><b>Lanternas</b><span class="jp" lang="ja">灯籠</span></div>
+      </div>
+      <div class="card-meta"><span>Pátio das lanternas</span><span>02 / 03</span></div>
+    </article>
+    <article class="card" data-rv="up" data-view="2" data-cursor>
+      <div class="card-fr" data-frame>
+                <span class="card-ar"><svg viewBox="0 0 14 14" fill="none"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg></span>
+        <i class="glow" style="--gx:48.0%; --gy:16.8%; --gr:20%; --gt:7.3s; --gt2:11.2s; --gc1:rgba(255,138,104,.52); --gc2:rgba(208,54,36,.24)"></i>
+        <div class="card-lab"><b>Lua na água</b><span class="jp" lang="ja">月影</span></div>
+      </div>
+      <div class="card-meta"><span>O pátio molhado</span><span>03 / 03</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- ============================================================ chapter III -->
+<section class="sec" id="lessons" data-cam="3">
+  <!-- foreground: a low periphery for the atlas — wall fragment, basalt, one stand of grass -->
+  <div class="fg" data-fg="lessons" aria-hidden="true">
+    <span class="fg-el fg-wall fg-el--flip" data-fg-in="right">
+      <img src="assets/img/primeiro-plano/temple-wall.webp" alt="" width="1536" height="884" loading="lazy" decoding="async">
+    </span>
+    <span class="fg-el fg-stones" data-fg-in="up">
+      <img src="assets/img/primeiro-plano/basalt-stones.webp" alt="" width="1536" height="996" loading="lazy" decoding="async">
+    </span>
+    <span class="fg-el fg-grass" data-fg-in="up">
+      <img src="assets/img/primeiro-plano/tall-grass.webp" alt="" width="1717" height="916" loading="lazy" decoding="async">
+    </span>
+  </div>
+  <div class="sec-head" data-rv="fade">
+    <span class="k"><b>03</b> — Ofício sagrado</span><span class="rule"></span><span class="k jp" lang="ja">手業</span>
+  </div>
+  <div class="cur-head">
+    <h2 class="display h-sec" data-rv="up">Cinco capítulos. Noventa minutos. Uma mente em paz.</h2>
+    <p class="body-lg" data-rv="up">Cada capítulo é uma caminhada, não uma aula. Você chega ao portão, sobe os degraus, senta junto à lanterna e sai com uma coisa que vale guardar.</p>
+  </div>
+  <div class="cur" id="cur">
+    <div class="les" data-les="0" data-cursor>
+      <span class="k">01</span>
+      <h3>O portão oculto<em class="jp" lang="ja">山門</em></h3>
+      <p>Por que um portão é uma frase, e com o que você concorda ao passar por baixo dele.</p>
+      <span class="t">14 min</span><i class="bar"></i>
+    </div>
+    <div class="les" data-les="1" data-cursor>
+      <span class="k">02</span>
+      <h3>Paisagem emprestada<em class="jp" lang="ja">借景</em></h3>
+      <p>Shakkei: compor com uma montanha que nunca vai ser sua.</p>
+      <span class="t">18 min</span><i class="bar"></i>
+    </div>
+    <div class="les" data-les="2" data-cursor>
+      <span class="k">03</span>
+      <h3>Cedro queimado<em class="jp" lang="ja">焼杉</em></h3>
+      <p>Yakisugi: queimar a tábua até ficar negra para que o tempo a deixe viver.</p>
+      <span class="t">21 min</span><i class="bar"></i>
+    </div>
+    <div class="les" data-les="3" data-cursor>
+      <span class="k">04</span>
+      <h3>Luz de lanterna<em class="jp" lang="ja">灯籠</em></h3>
+      <p>Como uma única brasa decide a escala de tudo ao seu redor.</p>
+      <span class="t">17 min</span><i class="bar"></i>
+    </div>
+    <div class="les" data-les="4" data-cursor>
+      <span class="k">05</span>
+      <h3>A lua escarlate<em class="jp" lang="ja">朱月</em></h3>
+      <p>Por que a lua arde vermelha sobre o vale, e o que o jardim faz com isso.</p>
+      <span class="t">22 min</span><i class="bar"></i>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ chapter IV -->
+<section class="sec fin" id="eternity" data-cam="4">
+  <!-- foreground: the closing horizon: hill, ruins, grass, and the last branch -->
+  <div class="fg" data-fg="eternity" aria-hidden="true">
+    <span class="fg-el fg-hill" data-fg-in="up">
+      <img src="assets/img/primeiro-plano/hill.webp" alt="" width="1774" height="887" loading="lazy" decoding="async">
+    </span>
+    <span class="fg-el fg-ruins" data-fg-in="left">
+      <img src="assets/img/primeiro-plano/shrine-ruins.webp" alt="" width="1536" height="1001" loading="lazy" decoding="async">
+    </span>
+    <span class="fg-el fg-grass" data-fg-in="up">
+      <img src="assets/img/primeiro-plano/tall-grass.webp" alt="" width="1717" height="916" loading="lazy" decoding="async">
+    </span>
+    <span class="fg-el fg-sakura" data-fg-in="left">
+      <img src="assets/img/primeiro-plano/sakura-branch.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+    </span>
+  </div>
+  <div class="eyebrow" data-rv="fade">Capítulo 04 — Arrebol</div>
+  <h2 class="display" data-rv="up">Arrebol</h2>
+  <p class="body-lg" data-rv="up">O portão não se fecha atrás de você. Faça a caminhada sempre que o barulho aumentar — é sempre o mesmo caminho, e nunca a mesma luz.</p>
+  <a class="cta" href="#top" data-rv="fade" data-cursor>
+    <i></i><span>Começar a caminhada</span>
+    <svg viewBox="0 0 14 14" fill="none" width="13" height="13"><path d="M3 11 11 3M5 3h6v6" stroke="#dfe7e0" stroke-width="1.3"/></svg>
+  </a>
+</section>
+
+<!-- ============================================================ footer -->
+<footer class="foot" data-cam="5">
+  <!-- foreground: one planting along the lower edge of the colophon -->
+  <div class="fg" data-fg="foot" aria-hidden="true">
+    <span class="fg-el fg-bush" data-fg-in="up">
+      <img src="assets/img/primeiro-plano/garden-bush.webp" alt="" width="1717" height="876" loading="lazy" decoding="async">
+    </span>
+    <span class="fg-el fg-grass" data-fg-in="up">
+      <img src="assets/img/primeiro-plano/tall-grass.webp" alt="" width="1717" height="916" loading="lazy" decoding="async">
+    </span>
+    <span class="fg-el fg-stones" data-fg-in="up">
+      <img src="assets/img/primeiro-plano/basalt-stones.webp" alt="" width="1536" height="996" loading="lazy" decoding="async">
+    </span>
+  </div>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <svg viewBox="0 0 44 44" fill="none" width="34" height="34" aria-hidden="true">
+        <circle cx="22" cy="25" r="8.6" fill="#e0231c" fill-opacity=".9"/>
+        <path d="M5 13h34M9 18.4h26M22 8.5v27" stroke="#dfe7e0" stroke-width="1.5"/>
+      </svg>
+      <p>Uma caminhada noturna em cinco capítulos por um templo na montanha, em Kyoto. Três notas de campo ilustradas dos jardins, dentro de um santuário em 3D renderizado ao vivo.</p>
+    </div>
+    <div><h4>Capítulos</h4><ul>
+      <li><a href="#gate" data-cursor>O Sanmon</a></li>
+      <li><a href="#pathways" data-cursor>Jardins quietos</a></li>
+      <li><a href="#lessons" data-cursor>Ofício sagrado</a></li>
+      <li><a href="#eternity" data-cursor>Arrebol</a></li>
+    </ul></div>
+    <div><h4>Prática</h4><ul>
+      <li><a href="#lessons" data-cursor>Paisagem emprestada</a></li>
+      <li><a href="#lessons" data-cursor>Luz de lanterna</a></li>
+      <li><a href="#lessons" data-cursor>Cedro queimado</a></li>
+      <li><a href="#lessons" data-cursor>Cascalho rastelado</a></li>
+    </ul></div>
+    <div><h4>Mais</h4><ul>
+      <li><a href="#top" data-cursor>Diário</a></li>
+      <li><a href="#top" data-cursor>Notas de campo</a></li>
+      <li><a href="#top" data-cursor>Colofão</a></li>
+    </ul></div>
+  </div>
+  <div class="foot-base">
+    <span>© 2026 Kage — Kage no Michi</span>
+    <span class="jp" lang="ja">静けさは一つの技である</span>
+    <span>WebGL · Onest · Kyoto</span>
+  </div>
+</footer>
+
+</div><!-- /.page -->
+
+<!-- The near plane of the active chapter is parked here rather than inside its
+     section: .page is a stacking context at z-index 10, so nothing living in it
+     can rise past the nav. #fg-sky sits above the whole layout instead. -->
+<div id="fg-sky" aria-hidden="true"></div>
+
+<div class="rail" id="rail"></div>
+
+<script src="assets/three.min.js"></script>
+<script src="js/kage.js"></script>
+</body>
+</html>
